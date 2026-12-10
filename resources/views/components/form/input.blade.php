@@ -1,4 +1,4 @@
-@props(['name', 'label' => null, 'type' => 'text', 'model', 'disabled'])
+@props(['name', 'label' => null, 'type' => 'text', 'model', 'disabled'=>false])
 
 <div class="">
     @if($label)
@@ -7,9 +7,7 @@
     <input
         type="{{ $type }}"
         name="{{ $name }}"
-        @if($disabled)
-            disabled
-        @endif
+        @disabled($disabled)
         wire:model="{{$model}}"
         {{ $attributes->merge([
             'class' => 'w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900'

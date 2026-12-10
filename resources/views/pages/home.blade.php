@@ -48,7 +48,7 @@
             <div class="grid grid-cols-3 gap-5 row-max">
                 @foreach($halls as $hall)
                     <a href="{{ route('halls.show', $hall) }}"
-                       class="overflow-hidden relative rounded-xl
+                       class="overflow-hidden relative rounded-xl group group-hover:scale-105 transition duration-300
                         {{ $loop->iteration === 3 ? 'col-span-2 max-h-100' : '' }}
                         {{ $loop->iteration === 1 ? 'col-span-2 max-h-100' : '' }}
                         {{ $loop->iteration === 2 ? 'row-span-2' : '' }}"

@@ -7,10 +7,12 @@ return new class extends Migration {
       $table->id();
       $table->string('name');
       $table->string('slug')->unique();
-      $table->string('cover_image')->nullable();
-      $table->json('additional_images')->nullable();
       $table->text('description');
       $table->longText('content');
+      $table->decimal('area',10,2);
+      $table->decimal('height', 10, 2);
+      $table->string('cover_image')->nullable();
+      $table->json('additional_images')->nullable();
       $table->decimal('price',10,2)->default(0);
       $table->boolean('is_active')->default(true)->index();
       $table->timestamps();

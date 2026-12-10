@@ -8,7 +8,7 @@
                         <h1 class="font-semibold text-4xl">Мои альбомы</h1>
                         <p class="text-sm text-[#808080]">Вы видите и редактируете только свои альбомы</p>
                     </div>
-                    <x-button text="Новый альбом" href=""/>
+                    <x-button text="Новый альбом" href="" type="link"/>
                 </div>
                     {{-- альбом--}}
                 <div class="grid grid-cols-3">

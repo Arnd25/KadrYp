@@ -13,8 +13,8 @@ class Button extends Component
      */
     public function __construct(
         public string $text,
-        public string $href,
-        public ?string $type,
+        public ?string $href,
+        public string $type,
         public ?string $class = null,
     )
     {

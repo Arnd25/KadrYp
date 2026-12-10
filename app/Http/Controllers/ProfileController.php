@@ -12,15 +12,20 @@ class ProfileController extends Controller
     public function home() {
         if (Auth::check()) {
             $user = Auth::user();
-            return view('profile.home', compact('user'));
+            return view('pages.profile.home', compact('user'));
         }
         else {
-            return view('pages.home');
+            return view('pages.auth');
         }
     }
     public function AlbumsView() {
         Auth::user();
         $albums = Album::query()->where('user_id', Auth::id())->get();
-        return view('profile.alboms', compact('albums'));
+        return view('pages.profile.albums.index', compact('albums'));
+    }
+
+    public function createAlbum()
+    {
+        return view('pages.profile.albums.create');
     }
 }

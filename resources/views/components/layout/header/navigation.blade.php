@@ -13,6 +13,6 @@
 
         </div>
     @else
-        <a class="px-7.5 py-3 bg-accent text-white font-semibold text-sm rounded-xl" href="{{ route('home') }}">Авторизация</a>
+        <a class="px-7.5 py-3 bg-accent text-white font-semibold text-sm rounded-xl" href="{{ route('auth.view') }}">Авторизация</a>
     @endif
 </div>

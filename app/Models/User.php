@@ -11,7 +11,9 @@ class User extends Authenticatable {
 
      protected $fillable=['name','email','password','role', 'about', 'avatar', 'experience'];
      protected $hidden=['password','remember_token'];
-     protected function casts() {
+
+
+    protected function casts() {
          return [
              'email_verified_at'=>'datetime',
              'password'=>'hashed',

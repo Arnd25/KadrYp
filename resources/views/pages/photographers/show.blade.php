@@ -38,7 +38,7 @@
                 <h2 class="font-bold text-4xl">Мои Альбомы</h2>
                 <div class="grid grid-cols-4 gap-6">
                     @foreach($photographer->albums as $album)
-                        <a href="/" class="rounded-lg overflow-hidden relative">
+                        <a href="{{ route('albums.show', $album) }}" class="rounded-lg overflow-hidden relative">
                             <img src="{{Storage::url($album->images[0])}}" alt="">
                             <div class="absolute h-full left-0 top-0 w-full bg-linear-to-b from-black/0 to-black/50 z-2"></div>
                             <div class="flex w-full absolute bottom-0 p-3 text-white z-3 font-semibold items-center justify-between">
