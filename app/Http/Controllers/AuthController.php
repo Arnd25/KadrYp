@@ -16,7 +16,7 @@ class AuthController extends Controller
         return redirect('/');
     }
 
-    public function View() {
-        return view('pages.auth.auth');
+    public function view() {
+        return view('pages.auth');
     }
 }

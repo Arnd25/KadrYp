@@ -11,4 +11,9 @@ class AlbumController extends Controller
         $album->load('user');
         return view('pages.album', compact('album'));
     }
+
+    public function create()
+    {
+        return view('pages.profile.albums.create');
+    }
 }

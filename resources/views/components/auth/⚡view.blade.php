@@ -8,7 +8,7 @@ use Illuminate\Validation\Rules\Password;
 
 new class extends Component
 {
-    public $type = 'register';
+    public $type = 'login';
 
     public $name = '';
     public $email = '';

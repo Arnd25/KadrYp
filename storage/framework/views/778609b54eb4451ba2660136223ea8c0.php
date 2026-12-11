@@ -29,7 +29,7 @@ foreach ($attributes->all() as $__key => $__value) {
 unset($__defined_vars, $__key, $__value); ?>
 
 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($type === 'link'): ?>
-    <a class="<?php echo e('px-7.5 py-3 bg-accent text-white font-semibold text-sm rounded-md '. $class); ?>" href="<?php echo e(route('home')); ?>"><?php echo e($text); ?></a>
+    <a class="<?php echo e('px-7.5 py-3 bg-accent text-white font-semibold text-sm rounded-md '. $class); ?>" href="<?php echo e($href); ?>"><?php echo e($text); ?></a>
 <?php elseif($type === 'button'): ?>
     <button type="submit" class="<?php echo e('px-7.5 py-3 bg-accent text-white font-semibold text-sm rounded-md '. $class); ?>"><?php echo e($text); ?></button>
 <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>

@@ -86,11 +86,11 @@
 
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach($albums as $album)
-                    <a href="{{ route('albums.show', $album) }}"
+                    <a href="{{ route('album.show', $album) }}"
                        class="relative overflow-hidden rounded-xl bg-[#323232]">
 
-                        @if($album->images[1])
-                            <img src="{{ asset('storage/'.$album->images[1]) }}"
+                        @if($album->images[0])
+                            <img src="{{ asset('storage/'.$album->images[0]) }}"
                                  alt="{{ $album->title }}"
                                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                         @endif

@@ -37,11 +37,12 @@ Route::prefix('auth')->controller(\App\Http\Controllers\AuthController::class)->
 Route::prefix('profile')->controller(\App\Http\Controllers\ProfileController::class)->group(function () {
     Route::get('/', 'home')->name('profile.home');
     Route::get('/albums', 'albumsView')->name('profile.albums');
-    Route::get('albums/new', 'createAlbum')->name('profile.albums.new');
+
 });
 
 Route::prefix('albums')->controller(AlbumController::class)->group(function () {
-    Route::get('/{album}', 'showAlbum')->name('albums.show');
+    Route::get('/create', 'create')->name('album.create')->middleware(['auth', 'role:' . \App\UserRoles::Photographer->value]);
+    Route::get('/{album}', 'showAlbum')->name('album.show');
 });
 
 
