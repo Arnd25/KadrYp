@@ -22,34 +22,33 @@
 <?php $component->withAttributes([]); ?>
 <?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
 
-        <a href="/">Вернуться</a>
-        <div class="flex flex-col p-3 bg-white rounded-lg">
-            <h1 class="text-4xl font-semibold">Создание новго альбома</h1>
-            <form action="" method="POST">
-                <?php if (isset($component)) { $__componentOriginalc1d2405c7f8100d77292f2d0299ccd96 = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginalc1d2405c7f8100d77292f2d0299ccd96 = $attributes; } ?>
-<?php $component = App\View\Components\Form\Input::resolve(['type' => 'text','label' => 'Название альбома','name' => 'title'] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('form.input'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\App\View\Components\Form\Input::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes([]); ?>
-<?php \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::processComponentKey($component); ?>
+        <div class="flex flex-col items-center my-10">
+            <?php
+$__split = function ($name, $params = []) {
+    return [$name, $params];
+};
+[$__name, $__params] = $__split('auth.view', []);
 
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginalc1d2405c7f8100d77292f2d0299ccd96)): ?>
-<?php $attributes = $__attributesOriginalc1d2405c7f8100d77292f2d0299ccd96; ?>
-<?php unset($__attributesOriginalc1d2405c7f8100d77292f2d0299ccd96); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginalc1d2405c7f8100d77292f2d0299ccd96)): ?>
-<?php $component = $__componentOriginalc1d2405c7f8100d77292f2d0299ccd96; ?>
-<?php unset($__componentOriginalc1d2405c7f8100d77292f2d0299ccd96); ?>
-<?php endif; ?>
+$__keyOuter = $__key ?? null;
 
-            </form>
+$__key = null;
+$__componentSlots = [];
+
+$__key ??= \Livewire\Features\SupportCompiledWireKeys\SupportCompiledWireKeys::generateKey('lw-1562655472-0', $__key);
+
+$__html = app('livewire')->mount($__name, $__params, $__key, $__componentSlots);
+
+echo $__html;
+
+unset($__html);
+unset($__key);
+$__key = $__keyOuter;
+unset($__keyOuter);
+unset($__name);
+unset($__params);
+unset($__componentSlots);
+unset($__split);
+?>
         </div>
      <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
@@ -71,4 +70,4 @@
 <?php $component = $__componentOriginal23a33f287873b564aaf305a1526eada4; ?>
 <?php unset($__componentOriginal23a33f287873b564aaf305a1526eada4); ?>
 <?php endif; ?>
-<?php /**PATH C:\OSPanel\home\KadrYp\resources\views/pages/profile/albums/create.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\OSPanel\home\KadrYp\resources\views/pages/auth/auth.blade.php ENDPATH**/ ?>

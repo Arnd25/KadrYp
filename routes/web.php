@@ -31,10 +31,7 @@ Route::prefix('photographer')->controller(\App\Http\Controllers\PhotographerCont
 });
 
 Route::prefix('auth')->controller(\App\Http\Controllers\AuthController::class)->group(function () {
-    Route::get('/login', 'view')->name('auth.view');
-    Route::get('/register', 'registerView')->name('auth.register');
-    Route::post('/login', 'login')->name('auth.login');
-    Route::post('/register', 'register')->name('auth.register');
+    Route::get('/', 'view')->name('auth.view');
 });
 
 Route::prefix('profile')->controller(\App\Http\Controllers\ProfileController::class)->group(function () {
