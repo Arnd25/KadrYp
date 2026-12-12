@@ -8,8 +8,6 @@ use App\Models\Contact;
 use App\Models\Faq;
 use App\Models\Hall;
 use App\Models\Photographer;
-use App\Models\User;
-use App\UserRoles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -21,8 +19,8 @@ class SiteController extends Controller
     {
         return view('pages.home', [
             'halls' => Hall::query()->where('is_active', true)->orderBy('id')->take(3)->get(),
-            'photographers' => User::query()->where('role', UserRoles::Photographer)->orderBy('id')->take(5)->get(),
-            'albums' => Album::query()->take(4)->get(),
+            'photographers' => Photographer::query()->with('user')->orderBy('id')->take(5)->get(),
+            'albums' => Album::query()->with('photographer.user')->take(4)->get(),
             'faqs' => Faq::query()->where('is_active', true)->orderBy('sort_order')->get(),
         ]);
     }
@@ -44,17 +42,16 @@ class SiteController extends Controller
         return back()->with('success', 'Ваше сообщение успешно отправлено!')->withFragment('contact');
     }
 
-
     public function album(Album $album): View
     {
-        return view('pages.album', ['album' => $album->load('photographer')]);
+        return view('pages.album', ['album' => $album->load('photographer.user')]);
     }
 
     public function booking(): View
     {
         return view('pages.booking', [
             'halls' => Hall::query()->where('is_active', true)->orderBy('id')->get(),
-            'photographers' => User::query()->where('role', UserRoles::Photographer)->orderBy('id')->get(),
+            'photographers' => Photographer::query()->with('user')->orderBy('id')->get(),
         ]);
     }
 
@@ -88,12 +85,12 @@ class SiteController extends Controller
 
         $hasConflict = Booking::query()
             ->where('hall_id', $hall->id)
-            ->whereDate('booking_date', $data['booking_date'])
+            ->whereDate('date', $data['booking_date'])
             ->whereIn('status', ['pending', 'confirmed'])
             ->get()
-            ->contains(function (Booking $booking) use ($start, $end): bool {
-                $bookingStart = strtotime($booking->booking_date->format('Y-m-d').' '.$booking->start_time);
-                $bookingEnd = $bookingStart + ($booking->duration * 3600);
+            ->contains(function (Booking $booking) use ($start, $end, $data): bool {
+                $bookingStart = strtotime($booking->date->format('Y-m-d').' '.$booking->start_time);
+                $bookingEnd = strtotime($booking->date->format('Y-m-d').' '.$booking->end_time);
 
                 return $start < $bookingEnd && $end > $bookingStart;
             });
@@ -102,10 +99,20 @@ class SiteController extends Controller
             throw ValidationException::withMessages(['start_time' => 'Это время уже занято. Выберите другой интервал.']);
         }
 
+        $endTime = date('H:i:s', $end);
+
         Booking::query()->create([
-            ...$data,
-            'total_price' => $hall->price_per_hour * (int) $data['duration'],
+            'user_id' => $request->user()?->id,
+            'hall_id' => $data['hall_id'],
+            'photographer_id' => $data['photographer_id'] ?? null,
+            'date' => $data['booking_date'],
+            'start_time' => $data['start_time'].':00',
+            'end_time' => $endTime,
+            'total_price' => $hall->price * (int) $data['duration'],
             'status' => 'pending',
+            'contact_name' => $data['customer_name'],
+            'contact_phone' => $data['phone'],
+            'contact_email' => $data['email'],
         ]);
 
         return redirect()->route('booking')->with('booking_success', 'Заявка отправлена! Мы свяжемся с вами для подтверждения.');

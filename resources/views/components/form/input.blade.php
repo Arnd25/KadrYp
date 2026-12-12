@@ -22,7 +22,7 @@
         type="{{ $type }}"
         name="{{ $name }}"
         @disabled($disabled)
-        wire:model="{{ $model }}"
+        wire:model.live="{{ $model }}"
         @if($attributes->get('data-mask') === 'phone')
             data-mask="phone"
         inputmode="numeric"

@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Users\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -23,11 +22,8 @@ class UsersTable
                 TextColumn::make('email_verified_at')
                     ->dateTime()
                     ->sortable(),
-                ImageColumn::make('avatar')
-                    ->disk('public'),
-                TextColumn::make('experience')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('avatar')
+                    ->searchable(),
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('role')

@@ -1,4 +1,5 @@
 import IMask from 'imask';
+import './hall';
 
 function initPhoneMasks() {
     document.querySelectorAll('[data-mask="phone"]').forEach((input) => {

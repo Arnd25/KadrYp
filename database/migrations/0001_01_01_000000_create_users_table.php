@@ -16,9 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->text('about')->nullable();
             $table->string('avatar')->nullable();
-            $table->integer('experience')->nullable();
             $table->string('phone')->unique()->nullable();
             $table->string('role')->default(\App\UserRoles::User);
             $table->string('password');

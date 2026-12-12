@@ -9,15 +9,23 @@ use Symfony\Component\HttpFoundation\Response;
 class RoleMiddleware
 {
     /**
-     * Handle an incoming request.
-     *
      * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        if (!in_array($request->user()->role, $roles)) {
+        $user = $request->user();
+
+        if (!$user) {
             abort(403);
         }
+
+        $role = $user->role;
+        $value = $role instanceof \BackedEnum ? $role->value : (string) $role;
+
+        if (! in_array($value, $roles, true)) {
+            abort(403);
+        }
+
         return $next($request);
     }
 }

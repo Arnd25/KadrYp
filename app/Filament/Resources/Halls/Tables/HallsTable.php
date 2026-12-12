@@ -20,8 +20,13 @@ class HallsTable
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                ImageColumn::make('cover_image')
-                    ->disk('public'),
+                TextColumn::make('area')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('height')
+                    ->numeric()
+                    ->sortable(),
+                ImageColumn::make('cover_image'),
                 TextColumn::make('price')
                     ->money()
                     ->sortable(),

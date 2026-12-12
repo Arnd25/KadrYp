@@ -3,19 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Photographer;
-use App\Models\User;
-use App\UserRoles;
-use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PhotographerController extends Controller
 {
-    public function index() {
-        $photographers = User::all()->where('role', UserRoles::Photographer);
+    public function index(): View
+    {
+        $photographers = Photographer::query()
+            ->with('user')
+            ->orderBy('id')
+            ->get();
+
         return view('pages.photographers.index', compact('photographers'));
     }
 
-    public function show(User $photographer) {
-        $photographer->load('albums')->load('bookings');
+    public function show(Photographer $photographer): View
+    {
+        $photographer->load(['user', 'albums', 'bookings']);
+
         return view('pages.photographers.show', compact('photographer'));
     }
 }

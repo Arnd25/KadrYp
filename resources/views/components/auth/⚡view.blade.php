@@ -68,18 +68,18 @@ new class extends Component
             ],
         ],
             [
-            'name.required' => 'Введите имя.',
-            'name.min' => 'Имя должно содержать минимум 2 символа.',
-            'email.required' => 'Введите email.',
-            'email.email' => 'Введите корректный email.',
-            'email.unique' => 'Пользователь с таким email уже существует.',
-            'phone.required' => 'Введите номер телефона.',
-            'phone.regex' => 'Формат телефона: +7 (999) 123-45-67.',
-            'phone.unique' => 'Пользователь с таким телефоном уже существует.',
-            'password.required' => 'Введите пароль.',
-            'password.confirmed' => 'Пароли не совпадают.',
-            'password.min' => 'Пароль должен содержать минимум 8 символов.',
-        ]);
+                'name.required' => 'Введите имя.',
+                'name.min' => 'Имя должно содержать минимум 2 символа.',
+                'email.required' => 'Введите email.',
+                'email.email' => 'Введите корректный email.',
+                'email.unique' => 'Пользователь с таким email уже существует.',
+                'phone.required' => 'Введите номер телефона.',
+                'phone.regex' => 'Формат телефона: +7 (999) 123-45-67.',
+                'phone.unique' => 'Пользователь с таким телефоном уже существует.',
+                'password.required' => 'Введите пароль.',
+                'password.confirmed' => 'Пароли не совпадают.',
+                'password.min' => 'Пароль должен содержать минимум 8 символов.',
+            ]);
 
         $user = User::create([
             'name' => $this->name,

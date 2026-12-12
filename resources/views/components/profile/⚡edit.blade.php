@@ -1,35 +1,39 @@
+
 <?php
 
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 new class extends Component
 {
-    use \Livewire\WithFileUploads;
+    use WithFileUploads;
 
     public $editing = false;
 
     // Основные данные
     public $form = [];
 
+    // Временная копия для отмены
+    public $formBackup = [];
+
+    // Новый аватар
+    public $newAvatar;
+
     public function mount()
     {
         $user = auth()->user();
+        $user->load('photographer');
 
         $this->form = [
             'name' => $user->name,
             'email' => $user->email,
             'password' => '',
-            'about' => $user->about,
+            'about' => $user->photographer?->about,
             'avatar' => $user->avatar,
-            'experience' => $user->experience,
+            'experience' => $user->photographer?->experience,
+            'price' => $user->photographer?->price,
         ];
     }
-
-    // Временная копия для отмены
-    public $formBackup = [];
-
-    // Для загрузки нового аватара
-    public $newAvatar;
 
     public function edit()
     {
@@ -37,8 +41,6 @@ new class extends Component
         $this->newAvatar = null;
         $this->editing = true;
     }
-
-
 
     public function save()
     {
@@ -75,9 +77,26 @@ new class extends Component
         }
 
         $user->update($data);
-        $user->refresh();
 
+        if ($user->role === \App\UserRoles::Photographer) {
+            $user->photographer()->updateOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'about' => $this->form['about'] ?? null,
+                    'experience' => (int) ($this->form['experience'] ?? 0),
+                    'price' => $this->form['price'] ?? 0,
+                ]
+            );
+        }
+
+        $user->refresh();
+        $user->load('photographer');
+
+        $this->form['about'] = $user->photographer?->about;
+        $this->form['experience'] = $user->photographer?->experience;
+        $this->form['price'] = $user->photographer?->price;
         $this->form['password'] = '';
+
         $this->formBackup = $this->form;
 
         $this->newAvatar = null;
@@ -85,8 +104,6 @@ new class extends Component
 
         session()->flash('success', 'Данные профиля успешно сохранены!');
     }
-
-
 
     public function cancel()
     {
@@ -98,14 +115,13 @@ new class extends Component
 };
 ?>
 
+<div class="w-full min-w-0 rounded-xl bg-white p-4 sm:p-5 md:p-6 lg:p-8">
 
-<div class="w-full col-span-4 rounded-xl bg-white p-6 md:p-8">
-
-    <form wire:submit="save" class="flex flex-col gap-5">
+    <form wire:submit="save" class="flex min-w-0 flex-col gap-5 sm:gap-6">
 
         {{-- Заголовок --}}
-        <div class=" flex items-center justify-between">
-            <h2 class="text-xl font-semibold text-black">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-xl font-semibold text-black sm:text-2xl">
                 Данные профиля
             </h2>
 
@@ -113,7 +129,7 @@ new class extends Component
                 <button
                     type="button"
                     wire:click="edit"
-                    class="text-lg font-semibold cursor-pointer text-accent hover:opacity-70"
+                    class="w-fit cursor-pointer text-sm font-semibold text-accent transition hover:opacity-70 sm:text-base"
                 >
                     Редактировать
                 </button>
@@ -121,17 +137,18 @@ new class extends Component
                 <button
                     type="button"
                     wire:click="cancel"
-                    class="text-lg font-semibold cursor-pointer text-accent hover:opacity-70"
+                    class="w-fit cursor-pointer text-sm font-semibold text-accent transition hover:opacity-70 sm:text-base"
                 >
-                    Редактировать
+                    Отменить
                 </button>
             @endif
         </div>
 
-        <div class="flex gap-12">
+        {{-- Основное содержимое --}}
+        <div class="flex min-w-0 flex-col gap-6 sm:gap-8 lg:flex-row lg:gap-10">
 
-            {{-- Левая колонка --}}
-            <div class="flex flex-col items-center gap-4">
+            {{-- Левая колонка: аватар и роль --}}
+            <div class="flex shrink-0 flex-col items-center gap-4 sm:flex-row sm:items-start lg:w-36 lg:flex-col lg:items-center">
 
                 {{-- Аватар --}}
                 <div class="flex flex-col items-center gap-3">
@@ -140,62 +157,69 @@ new class extends Component
                         <img
                             src="{{ $newAvatar->temporaryUrl() }}"
                             alt="Аватар"
-                            class="w-32 aspect-square rounded-full object-cover"
-                            style="max-width: 144px"
+                            class="aspect-square h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
                         >
                     @elseif ($form['avatar'])
                         <img
                             src="{{ Storage::url($form['avatar']) }}"
                             alt="Аватар"
-                            class="h-32 w-32 aspect-square rounded-full object-cover"
-                            style="max-width: 144px"
-
-
+                            class="aspect-square h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
                         >
                     @else
-                        <div class="flex h-32 w-32 items-center justify-center rounded-full bg-gray-200 text-lg text-gray-500">
+                        <div class="flex h-28 w-28 items-center justify-center rounded-full bg-gray-200 text-sm text-gray-500 sm:h-32 sm:w-32">
                             Нет фото
                         </div>
                     @endif
 
                     @if ($editing)
-                            <label
-                                class="cursor-pointer font-medium rounded-lg px-4 py-2 text-sm whitespace-nowrap text-[#4D4D4D]"
-                                style="background-color: #f5f5f5; "
-                            >
-                                Изменить фото
+                        <label class="cursor-pointer whitespace-nowrap rounded-lg bg-[#F5F5F5] px-4 py-2.5 text-center text-xs font-medium text-[#4D4D4D] transition hover:bg-[#D9D9D9] sm:text-sm">
+                            Изменить фото
 
-                                <input
-                                    type="file"
-                                    wire:model="newAvatar"
-                                    accept="image/*"
-                                    class="hidden"
-                                >
-                            </label>
+                            <input
+                                type="file"
+                                wire:model="newAvatar"
+                                accept="image/*"
+                                class="hidden"
+                            >
+                        </label>
                     @endif
 
                     @error('newAvatar')
-                    <span class="text-xs text-red-500">
+                    <span class="max-w-36 text-center text-xs text-red-500">
                             {{ $message }}
                         </span>
                     @enderror
 
+                    <div wire:loading wire:target="newAvatar" class="text-xs text-gray-500">
+                        Загрузка фото...
+                    </div>
                 </div>
 
-                @if(auth()->user()->role === \App\UserRoles::User)
-                    <div class="py-2 px-3 bg-green-100 text-green-900 rounded-lg text-sm font-semibold">Пользователь</div>
-                @elseif(auth()->user()->role === \App\UserRoles::Admin)
-                    <div class="py-2 px-3 bg-red-100 text-red-900 rounded-lg text-sm font-semibold">Администратор</div>
-                @elseif(auth()->user()->role === \App\UserRoles::Photographer)
-                    <div class="py-2 px-3 bg-blue-100 text-blue-900 rounded-lg text-sm font-semibold">Фотограф</div>
-                @endif
+                {{-- Роль пользователя --}}
+                <div class="flex flex-col items-center gap-2 sm:items-start lg:items-center">
+
+                    @if(auth()->user()->role === \App\UserRoles::User)
+                        <div class="rounded-lg bg-green-100 px-3 py-2 text-xs font-semibold text-green-900 sm:text-sm">
+                            Пользователь
+                        </div>
+                    @elseif(auth()->user()->role === \App\UserRoles::Admin)
+                        <div class="rounded-lg bg-red-100 px-3 py-2 text-xs font-semibold text-red-900 sm:text-sm">
+                            Администратор
+                        </div>
+                    @elseif(auth()->user()->role === \App\UserRoles::Photographer)
+                        <div class="rounded-lg bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-900 sm:text-sm">
+                            Фотограф
+                        </div>
+                    @endif
+
+                </div>
             </div>
 
-            {{-- Правая колонка --}}
-            <div class="flex flex-col gap-4 w-full">
+            {{-- Правая колонка: данные --}}
+            <div class="flex min-w-0 flex-1 flex-col gap-4 sm:gap-5">
 
                 {{-- ФИО --}}
-                <div class="w-full">
+                <div class="w-full min-w-0">
                     @if ($editing)
                         <x-form.input
                             name="name"
@@ -204,9 +228,12 @@ new class extends Component
                             label="ФИО"
                         />
                     @else
-                        <div class="rounded-lg text-sm w-full">
-                            <p class="block text-sm font-semibold text-slate-700 mb-2">ФИО</p>
-                            <p class="bg-[#F5F5F5] px-3.5 py-2.5 w-full rounded-lg">
+                        <div class="w-full rounded-lg text-sm">
+                            <p class="mb-2 block font-semibold text-slate-700">
+                                ФИО
+                            </p>
+
+                            <p class="w-full break-words rounded-lg bg-[#F5F5F5] px-3.5 py-3">
                                 {{ $form['name'] }}
                             </p>
                         </div>
@@ -214,7 +241,7 @@ new class extends Component
                 </div>
 
                 {{-- Email --}}
-                <div class="w-full">
+                <div class="w-full min-w-0">
                     @if ($editing)
                         <x-form.input
                             name="email"
@@ -223,9 +250,12 @@ new class extends Component
                             label="Email"
                         />
                     @else
-                        <div class="rounded-lg text-sm w-full">
-                            <p class="block text-sm font-semibold text-slate-700 mb-2">Email</p>
-                            <p class="bg-[#F5F5F5] px-3.5 py-2.5 w-full rounded-lg">
+                        <div class="w-full rounded-lg text-sm">
+                            <p class="mb-2 block font-semibold text-slate-700">
+                                Email
+                            </p>
+
+                            <p class="w-full break-all rounded-lg bg-[#F5F5F5] px-3.5 py-3">
                                 {{ $form['email'] }}
                             </p>
                         </div>
@@ -233,38 +263,38 @@ new class extends Component
                 </div>
 
                 {{-- Дата регистрации --}}
-                <div class="w-full">
-                    <label class="mb-1.5 block text-xs text-gray-400">
+                <div class="w-full min-w-0">
+                    <label class="mb-2 block text-xs text-gray-400">
                         Дата регистрации
                     </label>
 
-                    <div class="rounded-lg bg-[#F5F5F5] px-4 py-3 text-sm text-black">
+                    <div class="w-full rounded-lg bg-[#F5F5F5] px-4 py-3 text-sm text-black">
                         {{ auth()->user()->created_at->format('d.m.Y') }}
                     </div>
                 </div>
 
                 {{-- Кнопки --}}
                 @if ($editing)
-                    <div class="flex flex-wrap gap-3 pt-1">
+                    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
 
                         <button
                             type="submit"
                             wire:loading.attr="disabled"
-                            class="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-50"
+                            class="w-full rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-50 sm:w-auto sm:py-2.5"
                         >
-                <span wire:loading.remove wire:target="save">
-                    Сохранить изменения
-                </span>
+                            <span wire:loading.remove wire:target="save">
+                                Сохранить изменения
+                            </span>
 
                             <span wire:loading wire:target="save">
-                    Сохранение...
-                </span>
+                                Сохранение...
+                            </span>
                         </button>
 
                         <button
                             type="button"
                             wire:click="cancel"
-                            class="rounded-lg bg-[#F5F5F5] px-5 py-2 text-sm font-medium text-black transition hover:bg-[#D9D9D9]"
+                            class="w-full rounded-lg bg-[#F5F5F5] px-5 py-3 text-sm font-medium text-black transition hover:bg-[#D9D9D9] sm:w-auto sm:py-2.5"
                         >
                             Отменить изменения
                         </button>
@@ -274,7 +304,7 @@ new class extends Component
 
                 {{-- Успешное сохранение --}}
                 @if (session()->has('success'))
-                    <p class="text-lg text-green-600">
+                    <p class="text-sm font-medium text-green-600">
                         {{ session('success') }}
                     </p>
                 @endif
@@ -284,4 +314,3 @@ new class extends Component
 
     </form>
 </div>
-

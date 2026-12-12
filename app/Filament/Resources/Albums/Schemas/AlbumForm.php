@@ -15,8 +15,8 @@ class AlbumForm
     {
         return $schema
             ->components([
-                Select::make('user_id')
-                    ->relationship('user', 'name')
+                Select::make('photographer_id')
+                    ->relationship('photographer', 'id')
                     ->required(),
                 TextInput::make('title')
                     ->required(),
@@ -24,8 +24,8 @@ class AlbumForm
                     ->required(),
                 Toggle::make('is_public')
                     ->required(),
-                FileUpload::make('images')->disk('public')->image()->multiple()
-                    ->columnSpanFull()->panelLayout('grid')->reorderable(),
+                FileUpload::make('images')->image()->disk('public')->multiple()
+                    ->columnSpanFull(),
             ]);
     }
 }

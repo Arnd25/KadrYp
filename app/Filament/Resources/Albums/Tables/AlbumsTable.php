@@ -15,7 +15,7 @@ class AlbumsTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')
+                TextColumn::make('photographer.id')
                     ->searchable(),
                 TextColumn::make('title')
                     ->searchable(),

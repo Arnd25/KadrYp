@@ -2,28 +2,52 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Equipment;
-use App\Models\hall;
-use Illuminate\Http\Request;
+use App\Models\Booking;
+use App\Models\Hall;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class HallsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
-        $halls = Hall::all();
+        $halls = Hall::query()
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->get();
+
         return view('pages.halls.index', compact('halls'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-
-    public function show(hall $hall)
+    public function show(Hall $hall): View
     {
-        return view('pages.halls.show', compact('hall'));
-    }
+        $hall->load('equipment');
 
+        // Фотографии зала
+        $galleryUrls = collect([
+            $hall->cover_image,
+            ...($hall->additional_images ?? []),
+        ])
+            ->filter()
+            ->unique()
+            ->map(fn ($image) => Storage::url($image))
+            ->values();
+
+        // Работы, снятые в этом зале
+        $works = Booking::query()
+            ->where('hall_id', $hall->id)
+            ->where('is_public', true)
+            ->whereNotNull('photos')
+            ->latest('date')
+            ->get()
+            ->flatMap(fn ($booking) => collect($booking->photos ?? [])
+                ->map(fn ($photo) => Storage::disk('public')->url($photo)))
+            ->values();
+
+        return view('pages.halls.show', compact(
+            'hall',
+            'galleryUrls',
+            'works'
+        ));
+    }
 }

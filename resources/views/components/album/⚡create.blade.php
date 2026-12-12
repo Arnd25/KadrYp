@@ -55,8 +55,15 @@ new class extends Component
             $images[] = $image->store('albums', 'public');
         }
 
+        $photographer = auth()->user()->photographer;
+
+        if (!$photographer) {
+            session()->flash('error', 'Профиль фотографа не найден.');
+            return;
+        }
+
         Album::create([
-            'user_id' => auth()->id(),
+            'photographer_id' => $photographer->id,
             'title' => $this->album['title'],
             'slug' => Str::slug($this->album['title']) . '-' . Str::random(6),
             'is_public' => $this->album['is_public'],

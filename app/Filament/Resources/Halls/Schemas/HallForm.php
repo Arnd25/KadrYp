@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Halls\Schemas;
 
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -18,18 +19,31 @@ class HallForm
                     ->required(),
                 TextInput::make('slug')
                     ->required(),
-                FileUpload::make('cover_image')
-                    ->disk('public')
-                    ->image(),
-                Textarea::make('description')->rows(5)
+                Textarea::make('description')
+                    ->required()
                     ->columnSpanFull(),
-                Textarea::make('content')->rows(15)
+                Textarea::make('content')
+                    ->required()
+                    ->columnSpanFull(),
+                TextInput::make('area')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('height')
+                    ->required()
+                    ->numeric(),
+                FileUpload::make('cover_image')
+                    ->image()
+                    ->disk('public'),
+                FileUpload::make('additional_images')
+                    ->image()
+                    ->multiple()
+                    ->disk('public')
                     ->columnSpanFull(),
                 TextInput::make('price')
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₽'),
                 Toggle::make('is_active')
                     ->required(),
             ]);

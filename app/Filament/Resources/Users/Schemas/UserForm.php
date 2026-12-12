@@ -4,10 +4,8 @@ namespace App\Filament\Resources\Users\Schemas;
 
 use App\UserRoles;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class UserForm
@@ -23,17 +21,13 @@ class UserForm
                     ->email()
                     ->required(),
                 DateTimePicker::make('email_verified_at'),
-                Textarea::make('about')
-                    ->columnSpanFull(),
-                FileUpload::make('avatar')->image()->disk('public'),
-                TextInput::make('experience')
-                    ->numeric(),
+                TextInput::make('avatar'),
                 TextInput::make('phone')
                     ->mask('+7 999 999-99-99')
                     ->tel(),
                 Select::make('role')
                     ->options(UserRoles::class)
-                    ->default(UserRoles::User)
+                    ->default('User')
                     ->required(),
                 TextInput::make('password')
                     ->password()
