@@ -40,6 +40,7 @@ Route::prefix('auth')->controller(AuthController::class)->group(function () {
 Route::prefix('profile')->controller(ProfileController::class)->middleware('auth')->group(function () {
     Route::get('/', 'home')->name('profile.home');
     Route::get('/albums', 'albumsView')->name('profile.albums');
+    Route::get('/albums/{album}', 'edit')->name('profile.albums.edit');
     Route::get('/bookings', 'bookings')->name('profile.bookings');
     Route::get('/bookings/{booking}', 'showBooking')->name('profile.bookings.show');
     Route::get('/portfolio', 'portfolio')

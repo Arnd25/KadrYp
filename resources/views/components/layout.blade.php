@@ -20,5 +20,6 @@
     <main>{{$slot}}</main>
     <x-layout.footer/>
     @livewireScripts
+    <x-image-viewer/>
 </body>
 </html>

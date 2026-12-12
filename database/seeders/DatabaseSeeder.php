@@ -21,21 +21,21 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // --- Пользователи ---
+
         User::query()->create([
-            'name' => 'Администратор',
+            'name' => 'admin',
             'email' => 'admin@kadr.test',
             'phone' => '+7 (900) 000-00-01',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('123123'),
             'role' => UserRoles::Admin,
             'email_verified_at' => now(),
         ]);
 
         $client = User::query()->create([
-            'name' => 'Иван Петрович Смирнов',
+            'name' => 'Иван Петрович',
             'email' => 'user@kadr.test',
             'phone' => '+7 (900) 111-22-33',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('123123'),
             'role' => UserRoles::User,
             'email_verified_at' => now(),
         ]);
@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Анна Ковалёва',
             'email' => 'anna@kadr.test',
             'phone' => '+7 (900) 222-33-44',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('123123'),
             'role' => UserRoles::User,
             'email_verified_at' => now(),
         ]);
@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Михаил Орлов',
             'email' => 'photographer@kadr.test',
             'phone' => '+7 (900) 333-44-55',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('13123'),
             'role' => UserRoles::Photographer,
             'email_verified_at' => now(),
         ]);
@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Елена Васильева',
             'email' => 'elena@kadr.test',
             'phone' => '+7 (900) 444-55-66',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('123123'),
             'role' => UserRoles::Photographer,
             'email_verified_at' => now(),
         ]);
@@ -71,7 +71,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Артём Соколов',
             'email' => 'artem@kadr.test',
             'phone' => '+7 (900) 555-66-77',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('123213'),
             'role' => UserRoles::Photographer,
             'email_verified_at' => now(),
         ]);
@@ -104,7 +104,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // --- Залы ---
         $hallAqua = Hall::query()->create([
             'name' => 'Аква',
             'slug' => 'aqua',
@@ -211,67 +210,6 @@ class DatabaseSeeder extends Seeder
             'slug' => 'semeynaya-'.Str::random(4),
             'is_public' => true,
             'images' => [],
-        ]);
-
-        // --- Бронирования ---
-        Booking::query()->create([
-            'user_id' => $client->id,
-            'hall_id' => $hallAqua->id,
-            'photographer_id' => $photographer1->id,
-            'date' => now()->addDays(3)->toDateString(),
-            'start_time' => '11:00:00',
-            'end_time' => '14:00:00',
-            'status' => BookingStatus::New->value,
-            'total_price' => (2000 + 2500) * 3,
-            'contact_name' => $client->name,
-            'contact_phone' => $client->phone,
-            'contact_email' => $client->email,
-            'photos' => null,
-        ]);
-
-        Booking::query()->create([
-            'user_id' => $client2->id,
-            'hall_id' => $hallLight->id,
-            'photographer_id' => $photographer2->id,
-            'date' => now()->addDays(5)->toDateString(),
-            'start_time' => '15:00:00',
-            'end_time' => '17:00:00',
-            'status' => BookingStatus::inProgress->value,
-            'total_price' => (2500 + 3000) * 2,
-            'contact_name' => $client2->name,
-            'contact_phone' => $client2->phone,
-            'contact_email' => $client2->email,
-            'photos' => null,
-        ]);
-
-        Booking::query()->create([
-            'user_id' => $client->id,
-            'hall_id' => $hallLoft->id,
-            'photographer_id' => $photographer1->id,
-            'date' => now()->subDays(10)->toDateString(),
-            'start_time' => '12:00:00',
-            'end_time' => '15:00:00',
-            'status' => BookingStatus::Complete->value,
-            'total_price' => (1800 + 2500) * 3,
-            'contact_name' => $client->name,
-            'contact_phone' => $client->phone,
-            'contact_email' => $client->email,
-            'photos' => null,
-        ]);
-
-        Booking::query()->create([
-            'user_id' => $client2->id,
-            'hall_id' => $hallAqua->id,
-            'photographer_id' => null,
-            'date' => now()->addDays(7)->toDateString(),
-            'start_time' => '10:00:00',
-            'end_time' => '12:00:00',
-            'status' => BookingStatus::New->value,
-            'total_price' => 2000 * 2,
-            'contact_name' => $client2->name,
-            'contact_phone' => $client2->phone,
-            'contact_email' => $client2->email,
-            'photos' => null,
         ]);
 
         // --- FAQ ---

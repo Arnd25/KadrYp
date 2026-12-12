@@ -78,7 +78,7 @@ new class extends Component
 ?>
 
 <div class="w-full">
-    <form wire:submit="save" class="flex flex-col gap-3 py-10 ">
+    <form wire:submit="save" class="flex flex-col gap-3 ">
         <div class="bg-white rounded-lg flex flex-col gap-4 p-4">
             <h1 class="text-3xl font-semibold">Создание альбома</h1>
             <div class="flex flex-col gap-2">

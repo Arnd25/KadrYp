@@ -2,7 +2,7 @@
     $isPhotographer = auth()->user()?->role === \App\UserRoles::Photographer;
 @endphp
 
-<div class="bg-white border-[#CECECE] rounded-xl p-5 flex flex-col gap-2.5 col-span-2 h-fit">
+<div class="bg-white border-[#CECECE] rounded-xl p-5 flex flex-col gap-2.5 col-span-2 h-fit w-full">
     <a href="{{ route('profile.home') }}"
        class="w-full text-lg {{ request()->routeIs('profile.home') ? 'text-accent font-semibold bg-indigo-200 rounded-md p-2' : 'text-gray-500 hover:text-accent px-2' }}">
         Профиль

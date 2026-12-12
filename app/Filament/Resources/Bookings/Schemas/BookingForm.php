@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Bookings\Schemas;
 
+use App\BookingStatus;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -23,6 +24,7 @@ class BookingForm
                     ->required(),
                 TextInput::make('contact_name'),
                 TextInput::make('contact_phone')
+                    ->mask('+7 999 999-99-99')
                     ->tel(),
                 TextInput::make('contact_email')
                     ->email(),
@@ -43,9 +45,10 @@ class BookingForm
                     ->numeric()
                     ->default(0)
                     ->prefix('₽'),
-                TextInput::make('status')
+                Select::make('status')
                     ->required()
-                    ->default('New'),
+                    ->options(BookingStatus::class)
+                    ->default(BookingStatus::New),
                 Toggle::make('is_public')
                     ->label('Публичное (работы на странице зала)')
                     ->helperText('Если включено, фото из бронирования покажутся в блоке «Работы, снятые в этом зале».')

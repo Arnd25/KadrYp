@@ -19,6 +19,8 @@ class HallResource extends Resource
 {
     protected static ?string $model = Hall::class;
 
+    protected static string|null|\UnitEnum $navigationGroup = 'Залы и оборудование';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'name';

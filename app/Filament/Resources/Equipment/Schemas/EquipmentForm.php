@@ -21,9 +21,7 @@ class EquipmentForm
                     ->label('Фотография')
                     ->image()
                     ->disk('public')
-                    ->directory('equipment')
-                    ->visibility('public')
-                    ->preserveFilenames(),
+                    ->directory('equipment'),
                 Textarea::make('description')
                     ->label('Описание')
                     ->columnSpanFull(),

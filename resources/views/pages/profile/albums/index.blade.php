@@ -35,7 +35,7 @@
 
                     @foreach($albums as $album)
                         <a
-                            href="{{ route('album.show', $album) }}"
+                            href="{{ route('profile.albums.edit', $album) }}"
                             wire:key="album-{{ $album->id }}"
                             class="group relative block min-w-0 overflow-hidden rounded-xl bg-[#D9D9D9]"
                         >

@@ -27,7 +27,8 @@
                                 src="{{ Storage::url($image) }}"
                                 alt="Фото из альбома {{ $album->title }}"
                                 loading="lazy"
-                                class="h-auto w-full object-cover transition duration-300 hover:scale-[1.02]"
+                                class="h-auto w-full object-cover transition duration-300 hover:scale-[1.02] cursor-pointer"
+                                onclick="window.dispatchEvent(new CustomEvent('open-image', { detail: this.src }))"
                             >
                         </div>
                     @empty

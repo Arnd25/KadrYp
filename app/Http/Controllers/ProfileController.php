@@ -103,4 +103,13 @@ class ProfileController extends Controller
 
         abort_unless($isClient || $isPhotographer || $isAdmin, 403);
     }
+    public function edit(Album $album): View
+    {
+        abort_unless(
+            auth()->user()->photographer?->id === $album->photographer_id,
+            403
+        );
+
+        return view('pages.profile.albums.edit', compact('album'));
+    }
 }

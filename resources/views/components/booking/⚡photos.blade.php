@@ -206,7 +206,7 @@ new class extends Component
                         <img
                             src="{{ $url }}"
                             alt="Фото со съёмки"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full object-cover cursor-pointer"
                             loading="lazy"
                         >
                     </button>
@@ -216,7 +216,7 @@ new class extends Component
                             type="button"
                             wire:click="removePhoto({{ $index }})"
                             wire:confirm="Удалить это фото?"
-                            class="absolute right-2 top-2 rounded-md bg-red-500/90 px-2 py-1 text-xs font-medium text-white shadow"
+                            class="absolute right-2 top-2 rounded-md bg-red-500/90 hover:bg-red-800 transition-colors duration-300 px-2 py-1 text-xs font-medium text-white shadow"
                         >
                             Удалить
                         </button>
@@ -296,6 +296,8 @@ new class extends Component
                                 src="{{ $file->temporaryUrl() }}"
                                 class="h-full w-full object-cover"
                                 alt="Новое фото"
+                                onclick="window.dispatchEvent(new CustomEvent('open-image', { detail: this.src }))"
+                            >
                             >
                         </div>
                     @endforeach

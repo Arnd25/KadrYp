@@ -26,7 +26,7 @@ class HallsTable
                 TextColumn::make('height')
                     ->numeric()
                     ->sortable(),
-                ImageColumn::make('cover_image'),
+                ImageColumn::make('cover_image')->disk('public'),
                 TextColumn::make('price')
                     ->money()
                     ->sortable(),

@@ -66,6 +66,7 @@
                                     src="{{ $galleryUrls[0] }}"
                                     alt="{{ $hall->name }}"
                                     class="aspect-[16/10] w-full object-cover transition duration-300"
+                                    onclick="window.dispatchEvent(new CustomEvent('open-image', { detail: this.src }))"
                                 >
                             </div>
 
@@ -136,6 +137,8 @@
                                                 alt="{{ $item->name }}"
                                                 loading="lazy"
                                                 class="h-full w-full object-cover"
+                                                onclick="window.dispatchEvent(new CustomEvent('open-image', { detail: this.src }))"
+                                            >
                                             >
                                         @else
                                             <span class="text-xs text-[#B0B0B0]">
@@ -197,67 +200,18 @@
                     @if ($works->isNotEmpty())
                         <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-3 sm:gap-3 md:grid-cols-4">
                             @foreach ($works as $i => $url)
-                                <button
-                                    type="button"
-                                    class="aspect-[4/3] overflow-hidden rounded-xl bg-[#EDEDED] sm:rounded-2xl"
-                                    @click="show({{ $i }})"
-                                >
+
                                     <img
                                         src="{{ $url }}"
                                         alt="Работа из зала {{ $hall->name }}"
                                         loading="lazy"
-                                        class="h-full w-full object-cover transition duration-300 hover:scale-[1.03]"
+                                        class="h-full w-full object-cover transition duration-300 aspect-4/3 rounded-lg"
+                                        onclick="window.dispatchEvent(new CustomEvent('open-image', { detail: this.src }))"
                                     >
-                                </button>
+
                             @endforeach
                         </div>
 
-                        {{-- Просмотр фотографий --}}
-                        <div
-                            x-show="open"
-                            x-cloak
-                            class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4"
-                            @click.self="close()"
-                            style="display: none"
-                        >
-                            <button
-                                type="button"
-                                class="absolute right-3 top-3 rounded-full bg-white/15 px-3 py-2 text-sm text-white hover:bg-white/25 sm:right-4 sm:top-4"
-                                @click="close()"
-                            >
-                                Закрыть
-                            </button>
-
-                            <button
-                                type="button"
-                                class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/15 px-3 py-2 text-2xl text-white hover:bg-white/25 sm:left-8 sm:px-4"
-                                @click.stop="prev()"
-                                x-show="list.length > 1"
-                            >
-                                ‹
-                            </button>
-
-                            <img
-                                :src="list[index]"
-                                alt="Предпросмотр"
-                                class="max-h-[80vh] max-w-[90vw] rounded-xl object-contain sm:max-h-[85vh] sm:max-w-[92vw]"
-                                @click.stop
-                            >
-
-                            <button
-                                type="button"
-                                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/15 px-3 py-2 text-2xl text-white hover:bg-white/25 sm:right-8 sm:px-4"
-                                @click.stop="next()"
-                                x-show="list.length > 1"
-                            >
-                                ›
-                            </button>
-
-                            <div
-                                class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-sm text-white"
-                                x-text="(index + 1) + ' / ' + list.length"
-                            ></div>
-                        </div>
                     @else
                         <p class="mt-4 text-sm text-[#8A8A8A] sm:mt-5">
                             Пока нет опубликованных работ из этого зала.

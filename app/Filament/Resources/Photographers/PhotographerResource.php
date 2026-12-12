@@ -18,6 +18,8 @@ class PhotographerResource extends Resource
 {
     protected static ?string $model = Photographer::class;
 
+    protected static string|null|\UnitEnum $navigationGroup = 'Пользователи';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'id';
